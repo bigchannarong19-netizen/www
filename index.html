@@ -4,83 +4,305 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบเก็บงาน</title>
-    <link rel="stylesheet" href="style.css">
+    <title>ระบบเก็บงานของกู</title>
+
+    <!-- CSS -->
+    <style>
+         :root {
+            --pink: #ff7eb6;
+            --pink2: #ffd1e8;
+            --blue: #7ec8ff;
+            --blue2: #cfeeff;
+            --ink: #1f2b3a;
+            --muted: #6b7a90;
+            --card: #ffffff;
+            --bg: linear-gradient(135deg, var(--pink2), var(--blue2));
+            --ring: 0 0 0 3px rgba(255, 126, 182, .25);
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            background-attachment: fixed;
+        }
+        
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, .7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, .05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .app-header img {
+            width: 28px;
+            height: 28px
+        }
+        
+        .app-header h1 {
+            margin: 0;
+            font-weight: 800;
+            color: #9b6ac9
+        }
+        
+        .app-main {
+            max-width: 880px;
+            margin: 1rem auto;
+            padding: 1rem
+        }
+        
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .06);
+            margin-bottom: 1rem;
+        }
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+            margin-bottom: .8rem
+        }
+        
+        .field label {
+            font-weight: 600;
+            font-size: .9rem
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        input[type="search"],
+        textarea {
+            width: 100%;
+            border: 1px solid rgba(31, 43, 58, .15);
+            border-radius: 12px;
+            padding: .65rem .9rem;
+            outline: none;
+            background: #fff;
+            font-size: 1rem;
+        }
+        
+        input:focus,
+        textarea:focus {
+            box-shadow: var(--ring);
+            border-color: transparent
+        }
+        
+        textarea {
+            min-height: 80px;
+            resize: vertical
+        }
+        
+        .actions {
+            text-align: right
+        }
+        
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: .6rem 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .btn.primary {
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            color: #fff
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem
+        }
+        
+        .work-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08)
+        }
+        
+        .work-body {
+            padding: .9rem
+        }
+        
+        .work-title {
+            margin: .2rem 0 .4rem;
+            font-size: 1.1rem;
+            font-weight: 800
+        }
+        
+        .work-meta {
+            font-size: .9rem;
+            color: var(--muted)
+        }
+        
+        .work-cover {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            background: #eee;
+            border-top: 1px solid #ddd
+        }
+        
+        .app-footer {
+            text-align: center;
+            color: var(--muted);
+            margin: 2rem 0
+        }
+    </style>
 </head>
 
 <body>
+
+    <!-- Header -->
     <header class="app-header">
-        <h1>
-            <img src="1.png" alt="logo" style="width: 60px; height:60px; vertical-align:middle; margin-right:8px;"> ระบบเก็บงาน
-        </h1>
+        <img src="1.png" alt="logo">
+        <h1>ระบบเก็บงานของกู</h1>
     </header>
 
-
     <main class="app-main">
-        <!-- Section ค้นหางาน -->
+        <!-- Search -->
         <section class="search-section card">
             <h2>🔍 ค้นหางาน</h2>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="searchSubject">ค้นหาด้วยชื่อวิชา</label>
-                    <input type="search" id="searchSubject" placeholder="เช่น คณิต, อังกฤษ...">
-                </div>
-                <div class="field">
-                    <label for="searchDate">ค้นหาด้วยวันที่ส่ง</label>
-                    <input type="date" id="searchDate">
-                </div>
+            <div class="field">
+                <label>ค้นหาด้วยชื่อวิชา</label>
+                <input type="search" id="searchSubject" placeholder="เช่น คณิต, อังกฤษ...">
+            </div>
+            <div class="field">
+                <label>ค้นหาด้วยวันที่ส่ง</label>
+                <input type="date" id="searchDate">
             </div>
         </section>
 
-        <!-- Section เพิ่มงาน -->
+        <!-- Add Form -->
         <section class="add-form card">
             <h2>➕ เพิ่มงานใหม่</h2>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="subject">ชื่อวิชา</label>
-                    <input type="text" id="subject" placeholder="เช่น คณิตศาสตร์">
-                </div>
-                <div class="field">
-                    <label for="dueDate">วันที่ส่ง</label>
-                    <input type="date" id="dueDate">
-                </div>
+            <div class="field">
+                <label>ชื่อวิชา</label>
+                <input type="text" id="subject" placeholder="เช่น คณิตศาสตร์">
             </div>
             <div class="field">
-                <label for="details">รายละเอียด</label>
+                <label>วันที่ส่ง</label>
+                <input type="date" id="dueDate">
+            </div>
+            <div class="field">
+                <label>รายละเอียด</label>
                 <textarea id="details" placeholder="พิมพ์รายละเอียดงาน..."></textarea>
             </div>
             <div class="field">
-                <label for="fileInput">แนบรูป</label>
+                <label>แนบรูป</label>
                 <input type="file" id="fileInput" accept="image/*">
             </div>
             <div class="actions">
-                <button type="button" id="saveBtn">บันทึกงาน</button>
+                <button class="btn primary" type="button" id="saveBtn">บันทึกงาน</button>
             </div>
         </section>
 
-        <!-- Section แสดงงาน -->
-        <section class="works-list">
+        <!-- Works -->
+        <section class="works-list card">
             <h2>📂 งานทั้งหมด</h2>
-            <div class="cards" id="workCards">
-                <!-- งานที่บันทึกจะแสดงที่นี่ -->
-                <div class="work-card">
-                    <img src="https://placehold.co/400x300?text=Preview" class="work-cover" alt="preview">
-                    <div class="work-body">
-                        <h3 class="work-title">คณิตศาสตร์</h3>
-                        <p class="work-meta">📅 2025-09-30</p>
-                        <p>ทำแบบฝึกหัดหน้า 50–55 ส่งครูวันจันทร์</p>
-                    </div>
-                </div>
-            </div>
+            <div class="cards" id="workCards"></div>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="app-footer">
-        <p>© 2025 ระบบเก็บงาน</p>
+        <p>© 2025 ระบบเก็บงานของกู</p>
     </footer>
 
-    <script src="app.js"></script>
+    <!-- Dexie.js -->
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.2/dist/dexie.min.js"></script>
+    <script>
+        const db = new Dexie("HomeworkDB");
+        db.version(1).stores({
+            works: "++id,subject,dueDate,details,imageUrl"
+        });
+
+        const saveBtn = document.getElementById("saveBtn");
+        const subjectEl = document.getElementById("subject");
+        const dueDateEl = document.getElementById("dueDate");
+        const detailsEl = document.getElementById("details");
+        const fileInput = document.getElementById("fileInput");
+        const workCards = document.getElementById("workCards");
+
+        saveBtn.addEventListener("click", async() => {
+            const subject = subjectEl.value.trim();
+            const dueDate = dueDateEl.value;
+            const details = detailsEl.value.trim();
+            const file = fileInput.files[0];
+
+            if (!subject || !dueDate) {
+                alert("กรุณากรอก ชื่อวิชา และ วันที่ส่ง");
+                return;
+            }
+
+            let imageUrl = "";
+            if (file) imageUrl = await fileToBase64(file);
+
+            await db.works.add({
+                subject,
+                dueDate,
+                details,
+                imageUrl
+            });
+
+            subjectEl.value = "";
+            dueDateEl.value = "";
+            detailsEl.value = "";
+            fileInput.value = "";
+
+            loadWorks();
+        });
+
+        async function loadWorks() {
+            const works = await db.works.toArray();
+            workCards.innerHTML = "";
+            works.forEach(w => {
+                        const card = document.createElement("div");
+                        card.className = "work-card";
+                        card.innerHTML = `
+          ${w.imageUrl ? `<img src="${w.imageUrl}" class="work-cover">` : ""}
+          <div class="work-body">
+            <h3 class="work-title">${w.subject}</h3>
+            <p class="work-meta">📅 ${w.dueDate}</p>
+            <p>${w.details}</p>
+          </div>
+        `;
+        workCards.appendChild(card);
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    loadWorks();
+    </script>
 </body>
 
 </html>
