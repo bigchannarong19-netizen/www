@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบเก็บงาน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>
+            <img src="1.png" alt="logo" style="width: 60px; height:60px; vertical-align:middle; margin-right:8px;"> ระบบเก็บงาน
+        </h1>
+    </header>
+
+
+    <main class="app-main">
+        <!-- Section ค้นหางาน -->
+        <section class="search-section card">
+            <h2>🔍 ค้นหางาน</h2>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="searchSubject">ค้นหาด้วยชื่อวิชา</label>
+                    <input type="search" id="searchSubject" placeholder="เช่น คณิต, อังกฤษ...">
+                </div>
+                <div class="field">
+                    <label for="searchDate">ค้นหาด้วยวันที่ส่ง</label>
+                    <input type="date" id="searchDate">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section เพิ่มงาน -->
+        <section class="add-form card">
+            <h2>➕ เพิ่มงานใหม่</h2>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="subject">ชื่อวิชา</label>
+                    <input type="text" id="subject" placeholder="เช่น คณิตศาสตร์">
+                </div>
+                <div class="field">
+                    <label for="dueDate">วันที่ส่ง</label>
+                    <input type="date" id="dueDate">
+                </div>
+            </div>
+            <div class="field">
+                <label for="details">รายละเอียด</label>
+                <textarea id="details" placeholder="พิมพ์รายละเอียดงาน..."></textarea>
+            </div>
+            <div class="field">
+                <label for="fileInput">แนบรูป</label>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+            <div class="actions">
+                <button type="button" id="saveBtn">บันทึกงาน</button>
+            </div>
+        </section>
+
+        <!-- Section แสดงงาน -->
+        <section class="works-list">
+            <h2>📂 งานทั้งหมด</h2>
+            <div class="cards" id="workCards">
+                <!-- งานที่บันทึกจะแสดงที่นี่ -->
+                <div class="work-card">
+                    <img src="https://placehold.co/400x300?text=Preview" class="work-cover" alt="preview">
+                    <div class="work-body">
+                        <h3 class="work-title">คณิตศาสตร์</h3>
+                        <p class="work-meta">📅 2025-09-30</p>
+                        <p>ทำแบบฝึกหัดหน้า 50–55 ส่งครูวันจันทร์</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>© 2025 ระบบเก็บงาน</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
